@@ -315,7 +315,7 @@
       <div class="hero-inner">
         <span class="sample-badge">見本版（サンプル）</span>
         <h1>学校案内AIコンシェルジュ<br />全体図</h1>
-        <p>美容専門学校の進路相談チャットボット「KOKUSAI進路コンシェルジュ（カナエ）」の仕組みを、1枚で説明する全体図です。質問に答える窓口としての役割と、会話ログを学校の改善と広報に生かす循環までを示します。</p>
+        <p>専門学校の進路相談チャットボット「学校案内AIコンシェルジュ」の仕組みを、1枚で説明する全体図です。特定の学校を対象としない一般的な構成例として、質問に答える窓口としての役割と、会話ログを学校の改善と広報に生かす循環までを示します。</p>
         <div class="tools" aria-label="使用している主なサービス">
           <span>Dify（ボット本体）</span>
           <span>Gemini Flash（AIモデル）</span>
@@ -386,7 +386,7 @@
             <div class="connector" aria-hidden="true"></div>
             <div class="node">
               <div class="role">本体 ・ Dify</div>
-              <div class="name">チャットボット「カナエ」</div>
+              <div class="name">学校案内AIコンシェルジュ</div>
               <div class="desc">会話の流れを管理し、知識を検索して答えを組み立てる</div>
             </div>
             <div class="connector" aria-hidden="true"></div>
@@ -530,7 +530,7 @@
             <ol>
               <li><code>github.com</code> にログインします。</li>
               <li>右上の「＋」→「New repository」を選びます。</li>
-              <li>Repository name に <code>krb-concierge-sample</code> と入力します（KRB＝国際理容美容の頭文字。学校公式と誤解されないよう <code>sample</code> を含めるのがおすすめです）。</li>
+              <li>Repository name に <code>school-concierge-sample</code> と入力します（特定の学校の公式サイトと誤解されないよう、学校名は使わず、<code>sample</code> を含めた一般的な名前がおすすめです）。</li>
               <li>「Public」のまま「Create repository」を押します。</li>
             </ol>
           </div>
@@ -547,7 +547,7 @@
               <li>リポジトリの「Settings」→ 左メニューの「Pages」を開きます。</li>
               <li>Source で「Deploy from a branch」を選びます。</li>
               <li>Branch は「main」と「/(root)」を選んで「Save」を押します。</li>
-              <li>数分待つと、<code>https://（ユーザー名）.github.io/krb-concierge-sample/</code> で公開されます。</li>
+              <li>数分待つと、<code>https://（ユーザー名）.github.io/school-concierge-sample/</code> で公開されます。</li>
             </ol>
           </div>
         </div>
