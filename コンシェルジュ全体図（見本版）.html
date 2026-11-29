@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>コンシェルジュ全体図（見本版）</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #f4f8fc;
+        --surface: #ffffff;
+        --surface-2: #eaf2fa;
+        --ink: #14273c;
+        --ink-soft: #44586e;
+        --line: #c9dcee;
+        --blue: #0b6bcb;
+        --blue-deep: #074e96;
+        --blue-bright: #1b9bd8;
+        --accent: #00a3a1;
+        --warn-bg: #fdf3e3;
+        --warn-line: #e8c07a;
+        --warn-ink: #6d4c0d;
+        --chip-bg: #dceefb;
+        --shadow: 0 2px 10px rgba(7, 78, 150, .10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1622;
+          --surface: #122335;
+          --surface-2: #18304a;
+          --ink: #e8f1f9;
+          --ink-soft: #a9bfd2;
+          --line: #2a4a6b;
+          --blue: #4aa3e8;
+          --blue-deep: #8ec7f5;
+          --blue-bright: #38b6e8;
+          --accent: #2fd4c4;
+          --warn-bg: #3a2c10;
+          --warn-line: #8a6a2a;
+          --warn-ink: #f0d48a;
+          --chip-bg: #1d3d5c;
+          --shadow: 0 2px 10px rgba(0, 0, 0, .35);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
+        line-height: 1.75;
+        font-size: 16px;
+      }
+      .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px 64px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: linear-gradient(135deg, #074e96 0%, #0b6bcb 55%, #1b9bd8 100%);
+        color: #fff;
+        padding: 44px 20px 38px;
+      }
+      .hero-inner { max-width: 960px; margin: 0 auto; }
+      .sample-badge {
+        display: inline-block;
+        background: rgba(255,255,255,.18);
+        border: 1px solid rgba(255,255,255,.55);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: .08em;
+        padding: 3px 12px;
+        border-radius: 999px;
+        margin-bottom: 14px;
+      }
+      .hero h1 {
+        margin: 0 0 10px;
+        font-size: clamp(26px, 5.4vw, 40px);
+        line-height: 1.3;
+        font-weight: 800;
+      }
+      .hero p { margin: 0; max-width: 42em; color: #dceefb; font-size: 15.5px; }
+      .hero .tools { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .hero .tools span {
+        background: rgba(255,255,255,.14);
+        border: 1px solid rgba(255,255,255,.35);
+        border-radius: 6px;
+        padding: 2px 10px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      /* ---------- Sections ---------- */
+      section { margin-top: 44px; }
+      h2 {
+        font-size: 22px;
+        margin: 0 0 6px;
+        padding-bottom: 8px;
+        border-bottom: 3px solid var(--blue);
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+      h2 .num {
+        color: var(--blue);
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: .05em;
+      }
+      .lead { color: var(--ink-soft); margin: 10px 0 18px; font-size: 15px; }
+
+      /* ---------- Purpose cards ---------- */
+      .grid { display: grid; gap: 14px; }
+      .grid.two { grid-template-columns: 1fr 1fr; }
+      .grid.four { grid-template-columns: repeat(4, 1fr); }
+      @media (max-width: 760px) {
+        .grid.two, .grid.four { grid-template-columns: 1fr; }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 18px 18px 14px;
+        box-shadow: var(--shadow);
+      }
+      .card h3 { margin: 0 0 6px; font-size: 16.5px; color: var(--blue-deep); }
+      .card p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+      .card .tag {
+        display: inline-block; font-size: 12px; font-weight: 700;
+        background: var(--chip-bg); color: var(--blue-deep);
+        border-radius: 4px; padding: 1px 8px; margin-bottom: 8px;
+      }
+
+      /* ---------- Ladder ---------- */
+      .ladder { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; margin-top: 6px; }
+      .ladder .step {
+        flex: 1 1 150px;
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-size: 14.5px;
+        font-weight: 700;
+        text-align: center;
+      }
+      .ladder .arrow {
+        align-self: center;
+        padding: 0 6px;
+        color: var(--blue);
+        font-weight: 800;
+      }
+      @media (max-width: 560px) {
+        .ladder { flex-direction: column; }
+        .ladder .arrow { transform: rotate(90deg); padding: 4px 0; text-align: center; }
+      }
+
+      /* ---------- Diagram ---------- */
+      .diagram {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 22px 18px;
+        box-shadow: var(--shadow);
+      }
+      .flow { display: flex; flex-direction: column; align-items: center; gap: 0; }
+      .node {
+        width: 100%;
+        max-width: 560px;
+        border: 2px solid var(--blue);
+        border-radius: 10px;
+        padding: 12px 16px;
+        text-align: center;
+        background: var(--surface);
+      }
+      .node .role { font-size: 12px; font-weight: 700; color: var(--blue); letter-spacing: .06em; }
+      .node .name { font-size: 17px; font-weight: 800; margin: 2px 0; }
+      .node .desc { font-size: 13.5px; color: var(--ink-soft); }
+      .node.user { border-color: var(--accent); background: var(--surface-2); }
+      .node.data { border-style: dashed; }
+      .node.goal { border-color: var(--blue-deep); background: var(--chip-bg); }
+      .connector {
+        width: 2px; height: 26px; background: var(--blue);
+        position: relative;
+      }
+      .connector::after {
+        content: "";
+        position: absolute; bottom: -1px; left: 50%;
+        transform: translateX(-50%);
+        border: 6px solid transparent;
+        border-top: 8px solid var(--blue);
+        border-bottom: none;
+      }
+      .connector-label { font-size: 12.5px; color: var(--ink-soft); margin: 2px 0 -4px; text-align: center; }
+      .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 560px; }
+      @media (max-width: 560px) { .split { grid-template-columns: 1fr; } }
+      .split .node { max-width: none; }
+      .loop-note {
+        margin-top: 16px;
+        background: var(--surface-2);
+        border-radius: 8px;
+        padding: 12px 16px;
+        font-size: 14px;
+        text-align: center;
+      }
+      .loop-note strong { color: var(--blue-deep); }
+
+      /* ---------- Parts table ---------- */
+      .parts { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
+      .parts th, .parts td { padding: 12px 14px; text-align: left; vertical-align: top; font-size: 14.5px; }
+      .parts th { background: var(--surface-2); color: var(--blue-deep); font-size: 13px; letter-spacing: .04em; }
+      .parts tr + tr td { border-top: 1px solid var(--line); }
+      .parts td.name { font-weight: 800; white-space: nowrap; }
+      .parts td { color: var(--ink-soft); }
+      .parts td.name { color: var(--ink); }
+      @media (max-width: 640px) {
+        .parts, .parts tbody, .parts tr, .parts td { display: block; width: 100%; }
+        .parts thead { display: none; }
+        .parts tr { padding: 6px 0; }
+        .parts td { border: none !important; padding: 4px 14px; }
+        .parts td.name { padding-top: 12px; }
+        .parts td:last-child { padding-bottom: 12px; }
+      }
+
+      /* ---------- Cycle steps ---------- */
+      ol.cycle { list-style: none; margin: 0; padding: 0; counter-reset: cyc; }
+      ol.cycle li {
+        counter-increment: cyc;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px 16px 14px 58px;
+        position: relative;
+        margin-bottom: 10px;
+        box-shadow: var(--shadow);
+        font-size: 15px;
+      }
+      ol.cycle li::before {
+        content: counter(cyc);
+        position: absolute; left: 14px; top: 14px;
+        width: 30px; height: 30px;
+        background: var(--blue); color: #fff;
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 15px;
+      }
+      ol.cycle li strong { display: block; font-size: 16px; margin-bottom: 2px; }
+      ol.cycle li span { color: var(--ink-soft); font-size: 14.5px; }
+
+      /* ---------- Phases ---------- */
+      .phase {
+        border-left: 5px solid var(--blue);
+        background: var(--surface);
+        border-radius: 0 10px 10px 0;
+        padding: 14px 18px;
+        margin-bottom: 12px;
+        box-shadow: var(--shadow);
+      }
+      .phase h3 { margin: 0 0 4px; font-size: 16.5px; }
+      .phase h3 .ph { color: var(--blue); font-size: 13px; letter-spacing: .06em; margin-right: 8px; }
+      .phase p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+
+      /* ---------- Tabs (GitHub guide) ---------- */
+      .tabs { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      .tablist { display: flex; flex-wrap: wrap; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+      .tablist button {
+        appearance: none; border: none; background: transparent;
+        font: inherit; font-size: 14.5px; font-weight: 700;
+        color: var(--ink-soft);
+        padding: 12px 18px; min-height: 44px;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+      }
+      .tablist button[aria-selected="true"] { color: var(--blue-deep); border-bottom-color: var(--blue); background: var(--surface); }
+      .tabpanel { padding: 20px 22px 8px; }
+      .tabpanel[hidden] { display: none; }
+      .tabpanel ol { margin: 0 0 14px; padding-left: 1.4em; }
+      .tabpanel li { margin-bottom: 8px; font-size: 15px; }
+      .tabpanel p { font-size: 15px; }
+      code {
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 0 6px;
+        font-family: "SFMono-Regular", Consolas, "Courier New", monospace;
+        font-size: 13.5px;
+        word-break: break-all;
+      }
+      .warn {
+        background: var(--warn-bg);
+        border: 1px solid var(--warn-line);
+        border-radius: 10px;
+        padding: 14px 18px;
+        color: var(--warn-ink);
+        font-size: 14.5px;
+        margin-top: 16px;
+      }
+      .warn strong { display: block; margin-bottom: 4px; }
+      .warn ul { margin: 6px 0 2px; padding-left: 1.3em; }
+
+      footer {
+        margin-top: 52px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        color: var(--ink-soft);
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <span class="sample-badge">見本版（サンプル）</span>
+        <h1>学校案内AIコンシェルジュ<br />全体図</h1>
+        <p>専門学校の進路相談チャットボット「学校案内AIコンシェルジュ」の仕組みを、1枚で説明する全体図です。特定の学校を対象としない一般的な構成例として、質問に答える窓口としての役割と、会話ログを学校の改善と広報に生かす循環までを示します。</p>
+        <div class="tools" aria-label="使用している主なサービス">
+          <span>Dify（ボット本体）</span>
+          <span>Gemini Flash（AIモデル）</span>
+          <span>Netlify（案内ページ）</span>
+          <span>GitHub Pages（公開用）</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap">
+
+      <!-- 1. 目的 -->
+      <section aria-labelledby="purpose">
+        <h2 id="purpose"><span class="num">01</span>このポッドの目的</h2>
+        <p class="lead">単なる自動回答ではなく、高校生と保護者が気軽に学校と接点を持ち、疑問や不安を解消しながら、学校を身近な進路の選択肢として考えられるようにするための仕組みです。</p>
+        <div class="grid four">
+          <div class="card">
+            <span class="tag">正確さ</span>
+            <h3>聞かれたことに的確に、正確に答える</h3>
+            <p>答えの土台は、学校の公式情報をもとに職員が整える「回答マスター」。事実の層は変えません。</p>
+          </div>
+          <div class="card">
+            <span class="tag">先回り</span>
+            <h3>意図と気持ちを読み、先回りする</h3>
+            <p>質問の背景にある迷いや不安を受け止め、次に知りたいことまで案内します。押し売りはしません。</p>
+          </div>
+          <div class="card">
+            <span class="tag">24時間</span>
+            <h3>いつでも接点を持てる</h3>
+            <p>夜でも休日でも、思い立ったときにすぐ聞ける窓口が、学校への親しみと信頼につながります。</p>
+          </div>
+          <div class="card">
+            <span class="tag">財産</span>
+            <h3>会話ログこそ財産</h3>
+            <p>「何を聞かれたか」の蓄積が、回答の改善と学校の発信・経営判断に生かせる資産になります。</p>
+          </div>
+        </div>
+
+        <p class="lead" style="margin-top:22px;">コンシェルジュが支える歩み（ラダー）です。各段を急がせず、自然に次の一歩へ進めるよう案内します。</p>
+        <div class="ladder" aria-label="進路の歩み">
+          <div class="step">オープンキャンパスに行く</div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="step">入学する</div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="step">美容業界で活躍したくなる</div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="step">夢の実現</div>
+        </div>
+      </section>
+
+      <!-- 2. 全体図 -->
+      <section aria-labelledby="diagram">
+        <h2 id="diagram"><span class="num">02</span>全体図</h2>
+        <p class="lead">利用者から入った質問が、どの部品を通って答えになり、その記録がどう戻ってくるかを示した図です。</p>
+        <div class="diagram">
+          <div class="flow">
+            <div class="node user">
+              <div class="role">利用者</div>
+              <div class="name">高校生・保護者</div>
+              <div class="desc">スマホから、学科・学費・入試・学校生活などを質問</div>
+            </div>
+            <div class="connector" aria-hidden="true"></div>
+            <div class="node">
+              <div class="role">入口 ・ Netlify</div>
+              <div class="name">案内ページ</div>
+              <div class="desc">コンシェルジュの紹介と、ボットへの入口を置く公開ページ</div>
+            </div>
+            <div class="connector" aria-hidden="true"></div>
+            <div class="node">
+              <div class="role">本体 ・ Dify</div>
+              <div class="name">学校案内AIコンシェルジュ</div>
+              <div class="desc">会話の流れを管理し、知識を検索して答えを組み立てる</div>
+            </div>
+            <div class="connector" aria-hidden="true"></div>
+            <div class="split">
+              <div class="node">
+                <div class="role">AIモデル</div>
+                <div class="name">Gemini Flash</div>
+                <div class="desc">質問の意図を読み取り、自然な文章で回答を生成</div>
+              </div>
+              <div class="node">
+                <div class="role">知識の土台</div>
+                <div class="name">知識ベース／回答マスター</div>
+                <div class="desc">公式情報をもとに職員が整える、回答の正本</div>
+              </div>
+            </div>
+            <div class="connector" aria-hidden="true"></div>
+            <div class="node data">
+              <div class="role">蓄積</div>
+              <div class="name">会話ログ</div>
+              <div class="desc">どんな質問が、いつ、どれだけ来たかが残る</div>
+            </div>
+            <div class="connector" aria-hidden="true"></div>
+            <div class="node">
+              <div class="role">活用</div>
+              <div class="name">分析と還元</div>
+              <div class="desc">答えられなかった質問をマスターへ追加し、関心の傾向を発信や説明会の話題に生かす</div>
+            </div>
+            <div class="connector" aria-hidden="true"></div>
+            <div class="node goal">
+              <div class="role">ゴール</div>
+              <div class="name">来校・出願へ</div>
+              <div class="desc">不安が解けた状態で、オープンキャンパスへの参加と出願につなげる</div>
+            </div>
+          </div>
+          <div class="loop-note">
+            <strong>循環が要点です：</strong>ログを見る → 回答マスターを育てる → 答えが良くなる → もっと聞かれる → ログが増える。この積み重ねがDXマーケティングの土台になります。
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 部品の役割 -->
+      <section aria-labelledby="parts">
+        <h2 id="parts"><span class="num">03</span>各部品の役割</h2>
+        <p class="lead">役割ごとにサービスを分けることで、どれか1つに問題があっても全体を止めずに済み、置き換えも効きます。</p>
+        <table class="parts">
+          <thead>
+            <tr><th scope="col">部品</th><th scope="col">役割</th><th scope="col">担うこと</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="name">Netlify</td>
+              <td>案内ページの公開</td>
+              <td>コンシェルジュの紹介ページを置く場所。ボットへの入口と、使い方の案内を表示します。</td>
+            </tr>
+            <tr>
+              <td class="name">Dify</td>
+              <td>ボット本体</td>
+              <td>会話の管理、知識ベースの検索、回答の組み立て、会話ログの記録を行います。</td>
+            </tr>
+            <tr>
+              <td class="name">Gemini Flash</td>
+              <td>AIモデル</td>
+              <td>質問文の理解と回答文の生成を担います。速さと費用のバランスが良いモデルです。</td>
+            </tr>
+            <tr>
+              <td class="name">回答マスター</td>
+              <td>回答の正本</td>
+              <td>学校の公式情報をもとに職員が整える一覧。ボットの答えの正確さはここで決まります。</td>
+            </tr>
+            <tr>
+              <td class="name">会話ログ</td>
+              <td>蓄積と分析の材料</td>
+              <td>質問の内容と傾向が残ります。未回答の発見、関心分野の把握、発信テーマの選定に使います。</td>
+            </tr>
+            <tr>
+              <td class="name">GitHub Pages</td>
+              <td>公開用ページの置き場</td>
+              <td>この全体図のような、公開前提の説明ページを置く場所として使えます（公開範囲の注意は下記）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 4. ログ活用 -->
+      <section aria-labelledby="log">
+        <h2 id="log"><span class="num">04</span>ログを活用する循環</h2>
+        <p class="lead">ボットの価値は、設置した時点よりも、ログが蓄積してから大きくなります。</p>
+        <ol class="cycle">
+          <li>
+            <strong>質問が集まる</strong>
+            <span>高校生・保護者が実際に知りたいことが、そのままの言葉で残ります。</span>
+          </li>
+          <li>
+            <strong>答えられなかった質問を見つける</strong>
+            <span>未回答や不十分な回答を拾い、回答マスターへ追加・修正します。</span>
+          </li>
+          <li>
+            <strong>関心の傾向を読む</strong>
+            <span>時期ごとに増える質問（入試、学費、資格など）から、受験生の動きを先読みします。</span>
+          </li>
+          <li>
+            <strong>発信と説明会に生かす</strong>
+            <span>よく聞かれることをSNSや学校案内、オープンキャンパスの話題に反映します。</span>
+          </li>
+          <li>
+            <strong>来校・出願につなげる</strong>
+            <span>疑問と不安が事前に解けた状態で来校してもらうことが、学生獲得への近道です。</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 5. 道筋 -->
+      <section aria-labelledby="roadmap">
+        <h2 id="roadmap"><span class="num">05</span>少しずつ整える道筋</h2>
+        <p class="lead">一度に大きく変えず、動かしながら育てる進め方です。</p>
+        <div class="phase">
+          <h3><span class="ph">STEP 1</span>設置して、答えられる状態にする</h3>
+          <p>案内ページとボットを公開し、よくある質問への回答を回答マスターで整えます。</p>
+        </div>
+        <div class="phase">
+          <h3><span class="ph">STEP 2</span>ログを見て、回答を育てる</h3>
+          <p>職員に使ってもらい、実際の質問とログをもとにマスターを少しずつ充実させます。</p>
+        </div>
+        <div class="phase">
+          <h3><span class="ph">STEP 3</span>分析を広報と経営に還元する</h3>
+          <p>質問の傾向を月ごとにまとめ、発信テーマや説明会の内容、学校の判断材料として生かします。</p>
+        </div>
+      </section>
+
+      <!-- 6. GitHub -->
+      <section aria-labelledby="github">
+        <h2 id="github"><span class="num">06</span>このページをGitHubに公開する手順</h2>
+        <p class="lead">このページ（index.html 1ファイル）を、サンプルサイトとしてGitHub Pagesで公開する手順です。画面操作だけでできます。</p>
+        <div class="tabs">
+          <div class="tablist" role="tablist" aria-label="GitHub公開の手順">
+            <button role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">1. リポジトリを作る</button>
+            <button role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">2. ファイルを上げる</button>
+            <button role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">3. Pagesを有効にする</button>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+            <ol>
+              <li><code>github.com</code> にログインします。</li>
+              <li>右上の「＋」→「New repository」を選びます。</li>
+              <li>Repository name に <code>school-concierge-sample</code> と入力します（特定の学校の公式サイトと誤解されないよう、学校名は使わず、<code>sample</code> を含めた一般的な名前がおすすめです）。</li>
+              <li>「Public」のまま「Create repository」を押します。</li>
+            </ol>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+            <ol>
+              <li>作成直後の画面で「uploading an existing file」のリンクを押します。</li>
+              <li><code>index.html</code> をドラッグ＆ドロップします。</li>
+              <li>下の「Commit changes」を押せばアップロード完了です。</li>
+              <li>次回からは、リポジトリのファイル一覧で <code>index.html</code> を開き、鉛筆アイコン（Edit）から直接書き換えることもできます。</li>
+            </ol>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+            <ol>
+              <li>リポジトリの「Settings」→ 左メニューの「Pages」を開きます。</li>
+              <li>Source で「Deploy from a branch」を選びます。</li>
+              <li>Branch は「main」と「/(root)」を選んで「Save」を押します。</li>
+              <li>数分待つと、<code>https://（ユーザー名）.github.io/school-concierge-sample/</code> で公開されます。</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="warn" role="note">
+          <strong>公開範囲の注意（住み分け）</strong>
+          無料のGitHubでは、置いたファイルは誰でも見られます。公開してよいものと、そうでないものを分けてください。
+          <ul>
+            <li><strong>GitHubへ置いてよいもの：</strong>この全体図のような仕組みの説明、案内ページなど、公開前提のもの</li>
+            <li><strong>GitHubへ置かないもの：</strong>入学者数や居住地の分布、校内の戦略・取り決めなど内部資料。こちらは公開範囲を絞れる置き場（NetlifyのPrivate設定など）に残します</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        <p>見本版（サンプル）：学校案内AIコンシェルジュの仕組みを説明するための公開用ページです。内部資料は含みません。</p>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+        function select(tab) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.tabIndex = on ? 0 : -1;
+            document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+          });
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(tab); });
+          tab.addEventListener('keydown', function (e) {
+            var j = null;
+            if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+            if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+            if (j !== null) { e.preventDefault(); select(tabs[j]); tabs[j].focus(); }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
